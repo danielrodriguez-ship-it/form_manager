@@ -1,0 +1,41 @@
+# Requires Apache 2.4, mod_rewrite and AllowOverride for these directives.
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+
+RewriteEngine On
+# Relative rewrites work at any configured installation path.
+
+# Defence in depth: private files must never be deployed here in the first place.
+RewriteRule (^|/)\. - [F,END]
+RewriteRule (^|/)(?:src|schema|vendor|storage|signed|data)(?:/|$) - [F,END,NC]
+RewriteRule \.(?:sqlite(?:3)?(?:-wal|-shm|-journal)?|db|env|sql|bak|log|ini|zip|pdf)$ - [F,END,NC]
+
+# Only this PHP front controller is executable through the public router.
+RewriteRule ^api/index\.php$ - [END]
+RewriteRule \.(?:php[0-9]?|phtml|phar)(?:/|$) - [F,END,NC]
+
+# API routes are never sent to the React SPA. REQUEST_URI retains the route.
+RewriteRule ^api(?:/.*)?$ api/index.php [END]
+
+# Existing static assets are served directly; missing assets must be real 404s.
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [END]
+RewriteRule ^assets(?:/|$) - [R=404,END]
+
+# Browser routes, including /apply/{token}, are handled by React.
+RewriteRule ^ index.html [END]
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set X-Frame-Options "DENY"
+    Header always set Cache-Control "no-store"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    # Content-hashed build files never change; everything else (index.html, API) stays no-store.
+    <If "%{REQUEST_URI} =~ m#/assets/index-[A-Za-z0-9_-]+\.(?:js|css)$#">
+        Header always set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+</IfModule>
+

@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+*.php text eol=lf
+*.sql text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+.htaccess text eol=lf
+
+*.pdf binary
+*.png binary

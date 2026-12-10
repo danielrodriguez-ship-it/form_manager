@@ -1,0 +1,1837 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "M17 — Request for Student visa information – Genuine Student form",
+  "description": "Typed draft/snapshot schema. Questions may be absent while saving a draft. x-* annotations are application metadata, not JSON Schema validation keywords.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "q1": {
+      "type": "object",
+      "properties": {
+        "art_file_number": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "ART file number:",
+          "x-ui": "text",
+          "x-pdf": {
+            "estimatedCharacters": 30,
+            "overflow": "annex"
+          }
+        },
+        "applicants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "title": "Name",
+                "x-ui": "text",
+                "x-pdf": {
+                  "estimatedCharacters": 80,
+                  "overflow": "annex"
+                }
+              },
+              "date_of_birth": {
+                "title": "Date of birth",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-ui": "date",
+                "x-pdf": {
+                  "format": "DD/MM/YYYY"
+                },
+                "format": "date"
+              }
+            },
+            "additionalProperties": false
+          },
+          "x-ui": "repeatable-table",
+          "x-pdf": {
+            "visibleRows": 4,
+            "overflow": "annex"
+          },
+          "x-emptyAnswerMeaning": "No applicable records; distinct from an unanswered/missing question."
+        }
+      },
+      "additionalProperties": false,
+      "title": "Please give details of each review applicant below. If there is more than one review applicant, please give details of the primary applicant first, followed by all other applicants.",
+      "x-number": 1,
+      "x-section": 1,
+      "x-source": {
+        "printedPages": [
+          1
+        ],
+        "pdfPages": [
+          2
+        ]
+      },
+      "x-storage": "form_data.q1",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      },
+      "x-help": [
+        "Note: The primary applicant is the person seeking to satisfy the primary criteria for the visa on the basis of being enrolled in a registered course of study.",
+        "Note: If there are more than four review applicants, please attach an additional sheet with details of the remaining applicants."
+      ]
+    },
+    "q2": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "institution": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Educational institution",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 45,
+              "overflow": "annex"
+            }
+          },
+          "course_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Course name",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 45,
+              "overflow": "annex"
+            }
+          },
+          "started": {
+            "title": "Course started (mm/yyyy)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-ui": "month",
+            "x-pdf": {
+              "format": "MM/YYYY"
+            },
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "ended": {
+            "title": "Course ended (mm/yyyy)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-ui": "month",
+            "x-pdf": {
+              "format": "MM/YYYY"
+            },
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "completion": {
+            "title": "Complete or not completed",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "Course complete",
+              "Did not complete"
+            ],
+            "x-ui": "select"
+          }
+        },
+        "additionalProperties": false
+      },
+      "x-ui": "repeatable-table",
+      "x-pdf": {
+        "visibleRows": 4,
+        "overflow": "annex"
+      },
+      "x-emptyAnswerMeaning": "No applicable records; distinct from an unanswered/missing question.",
+      "title": "Please give details of all study/courses that you (the primary applicant) undertook BEFORE arriving in Australia (complete or incomplete).",
+      "x-number": 2,
+      "x-section": 2,
+      "x-source": {
+        "printedPages": [
+          2
+        ],
+        "pdfPages": [
+          3
+        ]
+      },
+      "x-storage": "form_data.q2",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      }
+    },
+    "q3": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "employer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Employer",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 45,
+              "overflow": "annex"
+            }
+          },
+          "job_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Job title",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 45,
+              "overflow": "annex"
+            }
+          },
+          "started": {
+            "title": "Started (mm/yyyy)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-ui": "month",
+            "x-pdf": {
+              "format": "MM/YYYY"
+            },
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "ended": {
+            "title": "Ended (mm/yyyy)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-ui": "month",
+            "x-pdf": {
+              "format": "MM/YYYY"
+            },
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "annual_salary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Annual Salary ($AUD)",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,2})?$",
+            "x-ui": "money",
+            "x-currency": "AUD",
+            "x-pdf": {
+              "estimatedCharacters": 15,
+              "overflow": "annex"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "x-ui": "repeatable-table",
+      "x-pdf": {
+        "visibleRows": 4,
+        "overflow": "annex"
+      },
+      "x-emptyAnswerMeaning": "No applicable records; distinct from an unanswered/missing question.",
+      "title": "Please give details of your (the primary applicant’s) work experience BEFORE arriving in Australia (paid and unpaid).",
+      "x-number": 3,
+      "x-section": 2,
+      "x-source": {
+        "printedPages": [
+          2
+        ],
+        "pdfPages": [
+          3
+        ]
+      },
+      "x-storage": "form_data.q3",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      }
+    },
+    "q4": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Name",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 45,
+              "overflow": "annex"
+            }
+          },
+          "relationship": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Relationship to primary applicant",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 45,
+              "overflow": "annex"
+            }
+          },
+          "country_of_residence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Country of residence",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 55,
+              "overflow": "annex"
+            }
+          },
+          "last_seen": {
+            "title": "Date the primary applicant last saw this person (mm/yyyy)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-ui": "month",
+            "x-pdf": {
+              "format": "MM/YYYY"
+            },
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "x-ui": "repeatable-table",
+      "x-pdf": {
+        "visibleRows": 6,
+        "overflow": "annex"
+      },
+      "x-emptyAnswerMeaning": "No applicable records; distinct from an unanswered/missing question.",
+      "title": "Please give details of your (the primary applicant’s) family in your home country, including spouse, de facto partner, children, parents and siblings.",
+      "x-number": 4,
+      "x-section": 2,
+      "x-source": {
+        "printedPages": [
+          2
+        ],
+        "pdfPages": [
+          3
+        ]
+      },
+      "x-storage": "form_data.q4",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      }
+    },
+    "q5": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Description of asset",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 90,
+              "overflow": "annex"
+            }
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Value ($AUD)",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,2})?$",
+            "x-ui": "money",
+            "x-currency": "AUD",
+            "x-pdf": {
+              "estimatedCharacters": 15,
+              "overflow": "annex"
+            }
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Location of asset",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 55,
+              "overflow": "annex"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "x-ui": "repeatable-table",
+      "x-pdf": {
+        "visibleRows": 4,
+        "overflow": "annex"
+      },
+      "x-emptyAnswerMeaning": "No applicable records; distinct from an unanswered/missing question.",
+      "title": "Please give details of your (the primary applicant’s) property or other significant assets in your home country.",
+      "x-number": 5,
+      "x-section": 2,
+      "x-source": {
+        "printedPages": [
+          3
+        ],
+        "pdfPages": [
+          4
+        ]
+      },
+      "x-storage": "form_data.q5",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      },
+      "x-help": [
+        "Please provide documentary evidence of your ownership of the above property or other significant assets not already provided to the Tribunal or the Department of Home Affairs.",
+        "Without supporting documentary evidence, the Tribunal may not be satisfied you own these assets."
+      ]
+    },
+    "q6": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "(a) Are you required to undertake military service in your home country?",
+          "x-ui": "yes-no",
+          "x-options": [
+            {
+              "value": true,
+              "label": "Yes"
+            },
+            {
+              "value": false,
+              "label": "No"
+            }
+          ]
+        },
+        "b": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "(b) If you answer YES, have you completed your military service?",
+          "x-ui": "yes-no",
+          "x-options": [
+            {
+              "value": true,
+              "label": "Yes"
+            },
+            {
+              "value": false,
+              "label": "No"
+            }
+          ],
+          "x-activeWhen": {
+            "path": "q6.a",
+            "equals": true
+          }
+        }
+      },
+      "additionalProperties": false,
+      "title": "(a) Are you required to undertake military service in your home country?",
+      "x-number": 6,
+      "x-section": 2,
+      "x-source": {
+        "printedPages": [
+          3
+        ],
+        "pdfPages": [
+          4
+        ]
+      },
+      "x-storage": "form_data.q6",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      }
+    },
+    "q7": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "(a) Is there political or civil unrest in your home country?",
+          "x-ui": "yes-no",
+          "x-options": [
+            {
+              "value": true,
+              "label": "Yes"
+            },
+            {
+              "value": false,
+              "label": "No"
+            }
+          ]
+        },
+        "b": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "(b) If you answer YES, is there any reason(s) you cannot return to your home country?",
+          "x-ui": "yes-no",
+          "x-options": [
+            {
+              "value": true,
+              "label": "Yes"
+            },
+            {
+              "value": false,
+              "label": "No"
+            }
+          ],
+          "x-activeWhen": {
+            "path": "q7.a",
+            "equals": true
+          }
+        },
+        "c": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "(c) If you answer YES, please give details as to the reason(s) you cannot return to your home country?",
+          "x-ui": "textarea",
+          "x-pdf": {
+            "estimatedCharacters": 1200,
+            "overflow": "annex"
+          },
+          "x-activeWhen": {
+            "all": [
+              {
+                "path": "q7.a",
+                "equals": true
+              },
+              {
+                "path": "q7.b",
+                "equals": true
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "title": "(a) Is there political or civil unrest in your home country?",
+      "x-number": 7,
+      "x-section": 2,
+      "x-source": {
+        "printedPages": [
+          3
+        ],
+        "pdfPages": [
+          4
+        ]
+      },
+      "x-storage": "form_data.q7",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      }
+    },
+    "q8": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "title": "Is a similar course(s) to your current and proposed study available in your home country or region?",
+      "x-ui": "yes-no",
+      "x-options": [
+        {
+          "value": true,
+          "label": "Yes"
+        },
+        {
+          "value": false,
+          "label": "No"
+        }
+      ],
+      "x-number": 8,
+      "x-section": 2,
+      "x-source": {
+        "printedPages": [
+          4
+        ],
+        "pdfPages": [
+          5
+        ]
+      },
+      "x-storage": "form_data.q8",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      }
+    },
+    "q9": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Please tell us anything you would like the Tribunal to know about your circumstances in your home country (not covered above) and anything you would like the Tribunal to take into account.",
+      "x-ui": "textarea",
+      "x-pdf": {
+        "estimatedCharacters": 3000,
+        "overflow": "annex"
+      },
+      "x-number": 9,
+      "x-section": 2,
+      "x-source": {
+        "printedPages": [
+          4
+        ],
+        "pdfPages": [
+          5
+        ]
+      },
+      "x-storage": "form_data.q9",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      },
+      "x-help": [
+        "When considering the circumstances in your home country, the Tribunal will consider the following factors if they are relevant to your situation.",
+        "Your reasons for not undertaking study in your home country, if a similar course is available there.",
+        "Your personal ties to your home country (for example, family, community and employment) if not mentioned above and whether these would serve as a significant incentive for you to apply for a Student visa as means of obtaining entry to Australia for purposes other than study.",
+        "Your economic circumstances and whether they may present as a significant incentive for you to apply for a Student visa as means of obtaining entry to Australia for purposes other than study.",
+        "Any military service commitments and whether they present as a significant incentive for you to apply for a Student visa as means of obtaining entry to Australia for purposes other than study.",
+        "Any political and civil unrest in your home country of a nature that would present as a significant incentive for you for you to apply for a Student visa as means of obtaining entry to Australia for purposes other than study.",
+        "Any other matter you consider relevant."
+      ]
+    },
+    "q10": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "institution": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Educational institution",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 120,
+              "overflow": "annex"
+            }
+          },
+          "course_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Course name",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 120,
+              "overflow": "annex"
+            }
+          },
+          "first_enrolled": {
+            "title": "When did you first enrol in this course (mm/yyyy)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-ui": "month",
+            "x-pdf": {
+              "format": "MM/YYYY"
+            },
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "enrolment_status": {
+            "title": "Enrolment status (select the most appropriate response)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "Studying now",
+              "Future enrolment",
+              "Course complete",
+              "Partially complete",
+              "Did not complete",
+              "Never started"
+            ],
+            "x-ui": "select"
+          },
+          "started": {
+            "title": "Course start date (mm/yyyy)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-ui": "month",
+            "x-pdf": {
+              "format": "MM/YYYY"
+            },
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+            "x-optionalWhen": {
+              "path": "enrolment_status",
+              "equals": "Never started",
+              "scope": "row"
+            }
+          },
+          "ended": {
+            "title": "Course end date (mm/yyyy)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-ui": "month",
+            "x-pdf": {
+              "format": "MM/YYYY"
+            },
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+            "x-optionalWhen": {
+              "path": "enrolment_status",
+              "equals": "Never started",
+              "scope": "row"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "x-ui": "repeatable-table",
+      "x-pdf": {
+        "visibleRows": 6,
+        "overflow": "annex",
+        "rowsPerPage": [
+          4,
+          2
+        ]
+      },
+      "x-emptyAnswerMeaning": "No applicable records; distinct from an unanswered/missing question.",
+      "title": "Please give details of all courses that you (the primary applicant) are currently and have been ENROLLED in while in Australia",
+      "x-number": 10,
+      "x-section": 3,
+      "x-source": {
+        "printedPages": [
+          5,
+          6
+        ],
+        "pdfPages": [
+          6,
+          7
+        ]
+      },
+      "x-storage": "form_data.q10",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      },
+      "x-help": [
+        "Please include any:",
+        "current or future enrolments",
+        "courses successfully completed",
+        "cancelled enrolments",
+        "enrolments not completed, partially completed and never started",
+        "For past enrolments, please give your actual dates of study, unless you never started the course in which case you may leave the course start and end dates blank. For future enrolments, please give your proposed dates of study as shown on your Confirmation of Enrolment (CoE).",
+        "Please provide documentary evidence from your education provider as to courses completed or partially completed not already provided to the Tribunal or the Department of Home Affairs.",
+        "Without supporting documentary evidence, the Tribunal may not be satisfied that you have partially completed or successfully completed the courses."
+      ]
+    },
+    "q11": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "title": "Not enrolled from (mm/yyyy)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-ui": "month",
+            "x-pdf": {
+              "format": "MM/YYYY"
+            },
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "to": {
+            "title": "Not enrolled to (mm/yyyy)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-ui": "month",
+            "x-pdf": {
+              "format": "MM/YYYY"
+            },
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Reason for not being enrolled",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 85,
+              "overflow": "annex"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "x-ui": "repeatable-table",
+      "x-pdf": {
+        "visibleRows": 5,
+        "overflow": "annex"
+      },
+      "x-emptyAnswerMeaning": "No applicable records; distinct from an unanswered/missing question.",
+      "title": "Please give details of all periods (if any) that you (the primary applicant) were not enrolled in a registered course while in Australia as the holder of a Student visa, and any reasons for not being enrolled.",
+      "x-number": 11,
+      "x-section": 3,
+      "x-source": {
+        "printedPages": [
+          6
+        ],
+        "pdfPages": [
+          7
+        ]
+      },
+      "x-storage": "form_data.q11",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      }
+    },
+    "q12": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "employer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Employer",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 50,
+              "overflow": "annex"
+            }
+          },
+          "job_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Job title",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 45,
+              "overflow": "annex"
+            }
+          },
+          "started": {
+            "title": "Start date (mm/yyyy)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-ui": "month",
+            "x-pdf": {
+              "format": "MM/YYYY"
+            },
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "ended": {
+            "title": "End date (mm/yyyy)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-ui": "month",
+            "x-pdf": {
+              "format": "MM/YYYY"
+            },
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "hours_per_fortnight": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "title": "Average hours worked per fortnight",
+            "x-pdf": {
+              "estimatedCharacters": 8,
+              "overflow": "annex"
+            }
+          },
+          "earnings_per_fortnight": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Amount earned per fortnight (AUD)",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,2})?$",
+            "x-ui": "money",
+            "x-currency": "AUD",
+            "x-pdf": {
+              "estimatedCharacters": 10,
+              "overflow": "annex"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "x-ui": "repeatable-table",
+      "x-pdf": {
+        "visibleRows": 5,
+        "overflow": "annex"
+      },
+      "x-emptyAnswerMeaning": "No applicable records; distinct from an unanswered/missing question.",
+      "title": "Please give details of your (the primary applicant’s) work experience in Australia (paid and unpaid).",
+      "x-number": 12,
+      "x-section": 3,
+      "x-source": {
+        "printedPages": [
+          6
+        ],
+        "pdfPages": [
+          7
+        ]
+      },
+      "x-storage": "form_data.q12",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      }
+    },
+    "q13": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Name",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 75,
+              "overflow": "annex"
+            }
+          },
+          "relationship": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Relationship to primary applicant",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 60,
+              "overflow": "annex"
+            }
+          },
+          "immigration_status": {
+            "title": "Immigration status of the family member",
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "Australian citizen",
+              "Australian permanent resident",
+              "Holds an Australian temporary visa"
+            ],
+            "x-ui": "select"
+          },
+          "living_together": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "title": "Living together",
+            "x-ui": "yes-no",
+            "x-options": [
+              {
+                "value": true,
+                "label": "Yes"
+              },
+              {
+                "value": false,
+                "label": "No"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "x-ui": "repeatable-table",
+      "x-pdf": {
+        "visibleRows": 6,
+        "overflow": "annex"
+      },
+      "x-emptyAnswerMeaning": "No applicable records; distinct from an unanswered/missing question.",
+      "title": "Please give details your (the primary applicant’s) family in Australia, including spouse, de facto partner, children, parents and siblings, and whether you are living with this family member.",
+      "x-number": 13,
+      "x-section": 3,
+      "x-source": {
+        "printedPages": [
+          7
+        ],
+        "pdfPages": [
+          8
+        ]
+      },
+      "x-storage": "form_data.q13",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      }
+    },
+    "q14": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Please tell us anything you (the primary applicant) would like the Tribunal to know about your circumstances in Australia and anything you would like the Tribunal to take into account.",
+      "x-ui": "textarea",
+      "x-pdf": {
+        "estimatedCharacters": 4000,
+        "overflow": "annex"
+      },
+      "x-number": 14,
+      "x-section": 3,
+      "x-source": {
+        "printedPages": [
+          8
+        ],
+        "pdfPages": [
+          9
+        ]
+      },
+      "x-storage": "form_data.q14",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      },
+      "x-help": [
+        "When considering the circumstances in Australia, the Tribunal will consider the following factors if they are relevant to your situation.",
+        "Your knowledge of living in Australia.",
+        "Your knowledge of your current and proposed course(s) of study and associated education provider including your previous study and qualifications",
+        "The level of research you have undertaken into your proposed course(s) of study and living arrangements.",
+        "Whether the Student visa is being used to maintain ongoing residence and not for the purpose of study.",
+        "Any other matter you consider relevant."
+      ]
+    },
+    "q15": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Please tell us anything you (the primary applicant) would like the Tribunal to know about why your current and any proposed course(s) (if any) are valuable to your future and anything you would like the Tribunal to take into account.",
+      "x-ui": "textarea",
+      "x-pdf": {
+        "estimatedCharacters": 3500,
+        "overflow": "annex"
+      },
+      "x-number": 15,
+      "x-section": 4,
+      "x-source": {
+        "printedPages": [
+          9
+        ],
+        "pdfPages": [
+          10
+        ]
+      },
+      "x-storage": "form_data.q15",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      },
+      "x-help": [
+        "When considering the value of your current and proposed course(s) to your future, the Tribunal will consider the following factors if they are relevant to your situation.",
+        "How the course(s) you are undertaking and proposing to undertake is consistent with your current level of education;",
+        "How the course(s) you are undertaking and proposing to undertake is consistent with your past employment;",
+        "How the course(s) will assist you to obtain employment or improve your employment prospects when you return to your home country or another country;",
+        "Your reasons for any changes to career and/or study pathway;",
+        "The remuneration you could expect to receive in your home country or another country, using the qualifications to be gained from your study in Australia; and",
+        "Any other matter you consider relevant."
+      ]
+    },
+    "q16": {
+      "title": "What date did you (the primary applicant) first arrive in Australia?",
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-ui": "date",
+      "x-pdf": {
+        "format": "DD/MM/YYYY"
+      },
+      "format": "date",
+      "x-number": 16,
+      "x-section": 5,
+      "x-source": {
+        "printedPages": [
+          10
+        ],
+        "pdfPages": [
+          11
+        ]
+      },
+      "x-storage": "form_data.q16",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      }
+    },
+    "q17": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "visa_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Visa type",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 90,
+              "overflow": "annex"
+            }
+          },
+          "application_date": {
+            "title": "Application date (mm/yyyy)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-ui": "month",
+            "x-pdf": {
+              "format": "MM/YYYY"
+            },
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "granted": {
+            "title": "Date visa granted (mm/yyyy)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-ui": "month",
+            "x-pdf": {
+              "format": "MM/YYYY"
+            },
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "ceased": {
+            "title": "Date visa ceased (mm/yyyy)",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-ui": "month",
+            "x-pdf": {
+              "format": "MM/YYYY"
+            },
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "family_unit_member": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "title": "Did you hold this visa as a member of the family unit of the primary visa holder?",
+            "x-ui": "yes-no",
+            "x-options": [
+              {
+                "value": true,
+                "label": "Yes"
+              },
+              {
+                "value": false,
+                "label": "No"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "x-ui": "repeatable-table",
+      "x-pdf": {
+        "visibleRows": 4,
+        "overflow": "annex"
+      },
+      "x-emptyAnswerMeaning": "No applicable records; distinct from an unanswered/missing question.",
+      "title": "Please give details of all Australian visas you (the primary applicant) hold or have held previously.",
+      "x-number": 17,
+      "x-section": 5,
+      "x-source": {
+        "printedPages": [
+          10
+        ],
+        "pdfPages": [
+          11
+        ]
+      },
+      "x-storage": "form_data.q17",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      }
+    },
+    "q18": {
+      "type": "object",
+      "properties": {
+        "pending_application": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Have you (the primary applicant) applied for any other Australian visa where a decision on that application has not yet been made?",
+          "x-ui": "yes-no",
+          "x-options": [
+            {
+              "value": true,
+              "label": "Yes"
+            },
+            {
+              "value": false,
+              "label": "No"
+            }
+          ]
+        },
+        "visa_refused": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Other than the current Student visa application, have you (the primary applicant) ever been refused a visa to any country (including Australia)?",
+          "x-ui": "yes-no",
+          "x-options": [
+            {
+              "value": true,
+              "label": "Yes"
+            },
+            {
+              "value": false,
+              "label": "No"
+            }
+          ]
+        },
+        "visa_cancelled": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Have you (the primary applicant) ever held a visa to any country (including Australia) that was cancelled or considered for cancellation?",
+          "x-ui": "yes-no",
+          "x-options": [
+            {
+              "value": true,
+              "label": "Yes"
+            },
+            {
+              "value": false,
+              "label": "No"
+            }
+          ]
+        },
+        "other_country_noncompliance": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "If you have travelled to countries other than Australia, have you failed to comply with the migration laws of that country?",
+          "x-ui": "yes-no",
+          "x-options": [
+            {
+              "value": true,
+              "label": "Yes"
+            },
+            {
+              "value": false,
+              "label": "No"
+            }
+          ]
+        },
+        "australian_visa_noncompliance": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "title": "Have you (the primary applicant) failed to comply with the conditions of all current and previously held Australian visas?",
+          "x-ui": "yes-no",
+          "x-options": [
+            {
+              "value": true,
+              "label": "Yes"
+            },
+            {
+              "value": false,
+              "label": "No"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "title": "Please reply Yes or No to the following questions:",
+      "x-number": 18,
+      "x-section": 5,
+      "x-source": {
+        "printedPages": [
+          10
+        ],
+        "pdfPages": [
+          11
+        ]
+      },
+      "x-storage": "form_data.q18",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      }
+    },
+    "q19": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "If you answered YES to any of the questions at Question 18, please give details including:",
+      "x-ui": "textarea",
+      "x-pdf": {
+        "estimatedCharacters": 1000,
+        "overflow": "annex"
+      },
+      "x-number": 19,
+      "x-section": 5,
+      "x-source": {
+        "printedPages": [
+          11
+        ],
+        "pdfPages": [
+          12
+        ]
+      },
+      "x-storage": "form_data.q19",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      },
+      "x-help": [
+        "the country",
+        "the type of visa",
+        "the date of application",
+        "(if applicable) the date and reason the visa was refused, cancelled or considered for cancellation",
+        "Any other relevant information, explanation or circumstances (including circumstances beyond your control)"
+      ],
+      "x-activeWhen": {
+        "any": [
+          {
+            "path": "q18.pending_application",
+            "equals": true
+          },
+          {
+            "path": "q18.visa_refused",
+            "equals": true
+          },
+          {
+            "path": "q18.visa_cancelled",
+            "equals": true
+          },
+          {
+            "path": "q18.other_country_noncompliance",
+            "equals": true
+          },
+          {
+            "path": "q18.australian_visa_noncompliance",
+            "equals": true
+          }
+        ]
+      }
+    },
+    "q20": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "title": "Do you have health insurance for the duration of your stay in Australia?",
+      "x-ui": "yes-no",
+      "x-options": [
+        {
+          "value": true,
+          "label": "Yes"
+        },
+        {
+          "value": false,
+          "label": "No"
+        }
+      ],
+      "x-number": 20,
+      "x-section": 5,
+      "x-source": {
+        "printedPages": [
+          11
+        ],
+        "pdfPages": [
+          12
+        ]
+      },
+      "x-storage": "form_data.q20",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      }
+    },
+    "q21": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Please tell us about any other relevant matter you would like the Tribunal to take into account.",
+      "x-ui": "textarea",
+      "x-pdf": {
+        "estimatedCharacters": 3600,
+        "overflow": "annex"
+      },
+      "x-number": 21,
+      "x-section": 6,
+      "x-source": {
+        "printedPages": [
+          12
+        ],
+        "pdfPages": [
+          13
+        ]
+      },
+      "x-storage": "form_data.q21",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      },
+      "x-help": [
+        "When considering any other relevant matter, the Tribunal will consider the following factors if they are relevant to your situation.",
+        "If you have multiple course loads, whether successful completion of the course(s) you are studying would be impossible or highly improbable",
+        "If you previously held a Student visa – whether you were reasonably engaged in the course of study for which the visa was granted having regard to whether:",
+        {
+          "items": [
+            "you satisfied course requirements;",
+            "you participated in assessment activities;",
+            "you commenced and completed your course as scheduled;",
+            "you demonstrated logical course progression;",
+            "you have a history of starting, but not completing courses; and",
+            "there are study gaps of concern, a pattern of changing or deferring courses, changing to unrelated courses or changing education providers."
+          ]
+        }
+      ]
+    },
+    "q22": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Description of asset",
+            "x-ui": "text",
+            "x-pdf": {
+              "estimatedCharacters": 160,
+              "overflow": "annex"
+            }
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Value ($AUD)",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,2})?$",
+            "x-ui": "money",
+            "x-currency": "AUD",
+            "x-pdf": {
+              "estimatedCharacters": 10,
+              "overflow": "annex"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "x-ui": "repeatable-table",
+      "x-pdf": {
+        "visibleRows": 6,
+        "overflow": "annex"
+      },
+      "x-emptyAnswerMeaning": "No applicable records; distinct from an unanswered/missing question.",
+      "title": "Please give details of your (the primary applicant’s) property or other significant assets you own in Australia",
+      "x-number": 22,
+      "x-section": 6,
+      "x-source": {
+        "printedPages": [
+          13
+        ],
+        "pdfPages": [
+          14
+        ]
+      },
+      "x-storage": "form_data.q22",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      },
+      "x-help": [
+        "Please provide documentary evidence of your ownership of the above property or other significant assets not already provided to the Tribunal or the Department of Home Affairs.",
+        "Without supporting documentary evidence, the Tribunal may not be satisfied you own these assets."
+      ]
+    },
+    "q23": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Please tell us anything else you wish the Tribunal to consider.",
+      "x-ui": "textarea",
+      "x-pdf": {
+        "estimatedCharacters": 2500,
+        "overflow": "annex"
+      },
+      "x-number": 23,
+      "x-section": 7,
+      "x-source": {
+        "printedPages": [
+          13
+        ],
+        "pdfPages": [
+          14
+        ]
+      },
+      "x-storage": "form_data.q23",
+      "x-editableBy": [
+        "OFFICER",
+        "APPLICANT"
+      ],
+      "x-editableStatus": "IN_PROGRESS",
+      "x-completion": {
+        "includeBeforeSigning": true
+      }
+    },
+    "q24": {
+      "type": "object",
+      "properties": {
+        "accepted": {
+          "type": "boolean",
+          "const": true,
+          "title": "Declaration accepted"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name",
+          "x-ui": "text",
+          "x-pdf": {
+            "estimatedCharacters": 70,
+            "overflow": "annex"
+          },
+          "minLength": 1
+        },
+        "signature_png_base64": {
+          "type": "string",
+          "contentEncoding": "base64",
+          "contentMediaType": "image/png",
+          "x-ui": "signature-canvas",
+          "x-pdf": {
+            "widthMm": 126,
+            "heightMm": 13,
+            "fit": "contain"
+          },
+          "minLength": 1
+        },
+        "signed_at": {
+          "type": "string",
+          "format": "date-time",
+          "x-serverGenerated": true,
+          "x-pdf": {
+            "format": "DD/MM/YYYY"
+          }
+        },
+        "actor_id": {
+          "type": "string",
+          "x-serverGenerated": true
+        },
+        "ip": {
+          "type": "string",
+          "x-serverGenerated": true
+        },
+        "user_agent": {
+          "type": "string",
+          "x-serverGenerated": true
+        }
+      },
+      "additionalProperties": false,
+      "title": "I, as the primary applicant, declare that the information provided in this form is complete and correct.\nIf there is more than one review applicant, I am authorised to sign on behalf of all applicants.",
+      "x-number": 24,
+      "x-section": 8,
+      "x-source": {
+        "printedPages": [
+          14
+        ],
+        "pdfPages": [
+          15
+        ]
+      },
+      "x-storage": "signature_meta",
+      "x-editableBy": [
+        "APPLICANT"
+      ],
+      "x-editableStatus": "READY_TO_SIGN",
+      "x-completion": {
+        "includeBeforeSigning": false
+      },
+      "required": [
+        "accepted",
+        "name",
+        "signature_png_base64",
+        "signed_at",
+        "actor_id",
+        "ip",
+        "user_agent"
+      ]
+    }
+  },
+  "x-version": "1.0.0",
+  "x-source": {
+    "path": "formulario principal/M17 - Request For Student Visa Information - post 23 March 2024.pdf",
+    "sha256": "f21293d19799f71e256f0574a022af2add0659088985fa85364aad41fd803800",
+    "pageCount": 15,
+    "language": "en",
+    "applicabilityAsPrinted": "This form is for visa applications made on or after 23 March 2024."
+  },
+  "x-instructions": [
+    "If there is more than one review applicant, you must have the authority of each applicant to provide the information in this form on their behalf.",
+    "Except where otherwise indicated, the questions in this form relate to the primary applicant. The primary applicant is the person seeking to satisfy the primary criteria for a Student visa on the basis of being enrolled in a registered course of study.",
+    "If there is not enough space to respond to any question in this form, please attach additional sheets with your response.",
+    "You may also provide any additional information, including any documents, you wish to give in support of your application when you return this form.",
+    "Information in a language other than English must be accompanied by an English translation from an accredited translator.",
+    "In considering whether an applicant is a genuine applicant for entry and stay as a student, the ART must have regard to Ministerial Direction No. 106. ‘Assessing the genuine entry and stay requirements for student visa and student guardian visa applications.’"
+  ],
+  "x-sections": [
+    {
+      "id": 1,
+      "title": "Review applicant information"
+    },
+    {
+      "id": 2,
+      "title": "Circumstances in your home country"
+    },
+    {
+      "id": 3,
+      "title": "Your circumstances in Australia"
+    },
+    {
+      "id": 4,
+      "title": "Value of your current and proposed study to your future"
+    },
+    {
+      "id": 5,
+      "title": "Your immigration history"
+    },
+    {
+      "id": 6,
+      "title": "Any other relevant matter"
+    },
+    {
+      "id": 7,
+      "title": "Additional Information"
+    },
+    {
+      "id": 8,
+      "title": "Declaration"
+    }
+  ],
+  "x-pdf": {
+    "fontSizePt": 10,
+    "lineHeightPt": 12,
+    "estimatedPaddingPt": 1.5,
+    "estimatesAreNotInputLimits": true,
+    "overflowDecision": "Measure rendered text with final TCPDF font and cell dimensions.",
+    "annexReference": "Ver Anexo - Pregunta #[N]",
+    "annexHeading": "ANEXO DE CONTINUACIÓN - FORMULARIO M17",
+    "preserveFullAnswer": true
+  },
+  "x-storage": {
+    "editableQuestions": [
+      "q1",
+      "q2",
+      "q3",
+      "q4",
+      "q5",
+      "q6",
+      "q7",
+      "q8",
+      "q9",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14",
+      "q15",
+      "q16",
+      "q17",
+      "q18",
+      "q19",
+      "q20",
+      "q21",
+      "q22",
+      "q23"
+    ],
+    "signatureQuestion": "q24",
+    "signatureColumn": "signature_meta",
+    "note": "Reject q24 on PATCH. Compose q24 from signature_meta for a final read/PDF snapshot; signing must not mutate frozen form_data."
+  },
+  "x-completion": {
+    "exclude": [
+      "q24"
+    ],
+    "evaluateOnlyActiveFields": true,
+    "falseIsAnswered": true,
+    "zeroIsAnswered": true,
+    "nullIsUnanswered": true,
+    "emptyStringIsUnanswered": true,
+    "emptyArrayIsExplicitNoRecords": true,
+    "primaryApplicantRequired": true,
+    "note": "Backend must validate applicable field completeness and semantic dates before READY_TO_SIGN. Draft validation alone does not authorize signing."
+  }
+}

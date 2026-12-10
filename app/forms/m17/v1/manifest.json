@@ -1,0 +1,41 @@
+{
+  "id": "m17-v1",
+  "code": "m17",
+  "version": 1,
+  "engine": "m17-v1",
+  "ui_contract": "m17-v1",
+  "workflow": {
+    "states": [
+      "IN_PROGRESS",
+      "READY_TO_SIGN",
+      "COMPLETED"
+    ],
+    "signature_required": true
+  },
+  "artifacts": {
+    "schema": {
+      "path": "forms/m17/v1/schema.json",
+      "normalization": "lf",
+      "sha256": "623cdfd7797363910cfbdbd383321987ff330305f6167cccfb2f7367869d585b"
+    },
+    "layout": {
+      "path": "forms/m17/v1/layout.json",
+      "normalization": "lf",
+      "sha256": "70bec5dfb8e17d48f3743ec047e8e072f38e9221fac40ed3eabdee315e207ba2"
+    },
+    "template": {
+      "path": "forms/m17/v1/template.pdf",
+      "sha256": "4bddcc09c2170429f59c3b5baed79188c00a72cef6157701afffcadf1af07d32"
+    },
+    "rules": {
+      "path": "src/Form/Versions/M17V1.php",
+      "normalization": "lf",
+      "sha256": "b84d7349312e35b289086a59bfffb85f102bda92bb8c1b331c649b8355a1a989"
+    },
+    "renderer": {
+      "path": "src/Pdf/Versions/M17V1.php",
+      "normalization": "lf",
+      "sha256": "a0802171a541c9c682d73276c244039892074bfdf653b66e6c0b183d8947ce0a"
+    }
+  }
+}

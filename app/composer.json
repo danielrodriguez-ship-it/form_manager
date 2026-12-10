@@ -1,0 +1,19 @@
+{
+  "name": "orange-digital/m17",
+  "description": "M17 private PHP backend and PDF engine",
+  "type": "project",
+  "require": {
+    "php": "^8.3",
+    "ext-curl": "*",
+    "ext-gd": "*",
+    "ext-mbstring": "*",
+    "ext-openssl": "*",
+    "ext-pdo": "*",
+    "ext-pdo_sqlite": "*",
+    "phpmailer/phpmailer": "^7.5",
+    "setasign/fpdi": "^2.6",
+    "tecnickcom/tcpdf": "^6.11.4"
+  },
+  "autoload": {"psr-4": {"M17\\": "src/"}},
+  "config": {"sort-packages": true, "allow-plugins": false}
+}
