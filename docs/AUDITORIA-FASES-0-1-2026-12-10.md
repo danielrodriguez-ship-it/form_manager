@@ -12,9 +12,9 @@ Las fases 0 y 1 dejan una base sólida:
 - las sesiones se invalidan por `auth_version`;
 - el snapshot es verificable.
 
-La auditoría encontró cuatro problemas que impedían un piloto: integridad del documento firmado, definición del firmante, trabajo de fase 2 dentro del árbol entregable y permisos concedidos por omisión. Tres están corregidos y uno sigue abierto (H4, control de versiones). Además se corrigieron los hallazgos P2 de autorización, operación y cobertura de pruebas. La verificación local completa se aprueba.
+La auditoría encontró cuatro problemas P1 que impedían un piloto: integridad del documento firmado, definición del firmante, trabajo de fase 2 dentro del árbol entregable y ausencia de control de versiones. Los cuatro están resueltos; el último, con la importación al repositorio de referencia. También se corrigieron los permisos concedidos por omisión. Además se corrigieron los hallazgos P2 de autorización, operación y cobertura de pruebas. La verificación local completa se aprueba.
 
-**Antes de iniciar la fase 2** queda pendiente H4 (repositorio Git). Conviene también decidir si se mantiene el criterio adoptado en H2.
+**Antes de iniciar la fase 2** conviene decidir si se mantiene el criterio adoptado en H2 y generar un paquete nuevo desde el repositorio.
 
 ## Hallazgos y estado
 
@@ -23,7 +23,7 @@ La auditoría encontró cuatro problemas que impedían un piloto: integridad del
 | H1 | P1 | Reasignar un caso COMPLETED entregaba el PDF firmado a otro oferente, quitaba el acceso al firmante y no dejaba rastro en el historial del caso | Corregido |
 | H2 | P1 | Un enlace emitido por el ADMIN permitía que un tercero firmara un caso con propietario | Corregido con un criterio por defecto (ver Decisiones) |
 | H3 | P1 | `007_notifications.sql` y `src/Notifications/` (fase 2, sin documentar ni probar) se habrían aplicado en el siguiente paquete | Corregido: movidos a `wip/` |
-| H4 | P1 | Sin control de versiones: `git_commit: null`, comparaciones manuales con ZIP | **Abierto**: requiere decisión del equipo |
+| H4 | P1 | Sin control de versiones: `git_commit: null`, comparaciones manuales con ZIP | Resuelto: proyecto importado en el repositorio privado `form_manager` (rama `main`, formato SHA-1). `tools/package.py` registra el commit en `RELEASE.json` |
 | H5 | P2 | Permisos por omisión: el trigger creaba ADMIN, `admin.php` usaba ADMIN sin rol y `install.sh admin` no preguntaba | Corregido |
 | H6 | P2 | Identidad sobre tipos heredados; `Auth::application()` sin uso permitía a cualquier OFFICER, incluido PROVIDER; historial ambiguo | Parcial: helper eliminado, historial distingue cuenta y enlace. Matriz central de permisos pendiente |
 | H7 | P2 | Un OFFERER ascendido conservaba casos abiertos; casos sin firmante posible | Corregido |
@@ -92,7 +92,7 @@ Los resultados son locales con datos sintéticos y no sustituyen el piloto en se
 
 ## Pendiente antes de la fase 2
 
-1. **H4.** Crear o localizar el repositorio de referencia y registrar el commit en `RELEASE.json`. Es la decisión del equipo que más reduce riesgo de proceso: H3 fue consecuencia directa de su ausencia.
+1. ~~**H4.** Crear o localizar el repositorio de referencia.~~ Resuelto. Mantener fuera del repositorio secretos, datos, `vendor`, `node_modules`, salidas de build y los PDFs de clientes (`formulario principal/`, ver `.gitignore`). Las migraciones de fases no cerradas siguen en `wip/`.
 2. Confirmar o ajustar los criterios de firmante y propiedad (Decisiones).
 3. Generar un paquete nuevo con `tools/package.py`, sin `--skip-tests`. El ZIP vigente es de fase 0.
 
